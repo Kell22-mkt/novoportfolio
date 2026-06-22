@@ -1,0 +1,35 @@
+<div class="sec" id="sec-contato">
+  <div class="sec-cab">
+    <span class="sec-titulo">ping me</span>
+  </div>
+  <div class="saida">// canais de comunicação disponíveis...</div>
+  <div class="lista-contato">
+    <a href="mailto:seu@email.com" class="item-contato">
+      <span class="contato-icone">📧</span>
+      <div><span class="contato-label">email</span><span class="contato-val">seu@email.com</span></div>
+    </a>
+    <a href="https://github.com/SEU_USUARIO" target="_blank" class="item-contato">
+      <span class="contato-icone">🐙</span>
+      <div><span class="contato-label">github</span><span class="contato-val">github.com/seu_usuario</span></div>
+    </a>
+    <a href="https://linkedin.com/in/SEU_USUARIO" target="_blank" class="item-contato">
+      <span class="contato-icone">💼</span>
+      <div><span class="contato-label">linkedin</span><span class="contato-val">linkedin.com/in/seu_usuario</span></div>
+    </a>
+    <a href="#" class="item-contato">
+      <span class="contato-icone">📄</span>
+      <div><span class="contato-label">currículo</span><span class="contato-val">baixar CV.pdf</span></div>
+    </a>
+  </div>
+
+  <!-- Formulário de contato (conecta com a API) -->
+  <div class="saida" style="margin-top:20px">// enviar mensagem direto pelo portfólio</div>
+  <div class="form-contato" id="form-contato">
+    <input type="text" id="c-nome" placeholder="seu nome" maxlength="80"/>
+    <input type="email" id="c-email" placeholder="seu@email.com" maxlength="120"/>
+    <input type="text" id="c-assunto" placeholder="assunto (opcional)" maxlength="120"/>
+    <textarea id="c-mensagem" rows="4" placeholder="sua mensagem..."></textarea>
+    <button class="btn btn-p" onclick="enviarContato()" id="btn-enviar">enviar mensagem</button>
+    <div class="msg-status" id="msg-status"></div>
+  </div>
+</div>

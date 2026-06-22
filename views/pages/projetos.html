@@ -1,0 +1,50 @@
+<div class="sec" id="sec-projetos">
+  <div class="sec-cab">
+    <span class="sec-titulo">ls ~/projetos</span>
+    <span class="sec-badge">github</span>
+  </div>
+  <div class="saida">// listando repositórios públicos...</div>
+  <div class="grade-projetos" id="grade-projetos">
+
+    <div class="card-projeto" onclick="window.open('https://github.com/SEU_USUARIO/projeto-1','_blank')">
+      <div class="proj-topo">
+        <span class="proj-nome">📦 api-gerenciamento</span>
+        <a class="proj-link" href="https://github.com/SEU_USUARIO/projeto-1" target="_blank" onclick="event.stopPropagation()">→ github</a>
+      </div>
+      <div class="proj-desc">API REST completa com autenticação JWT, rate limiting e documentação Swagger automática.</div>
+      <div class="proj-stack">
+        <span class="badge">Node.js</span><span class="badge">Express</span>
+        <span class="badge">PostgreSQL</span><span class="badge">JWT</span>
+      </div>
+    </div>
+
+    <div class="card-projeto" onclick="window.open('https://github.com/SEU_USUARIO/projeto-2','_blank')">
+      <div class="proj-topo">
+        <span class="proj-nome">⚡ microservice-pagamentos</span>
+        <a class="proj-link" href="https://github.com/SEU_USUARIO/projeto-2" target="_blank" onclick="event.stopPropagation()">→ github</a>
+      </div>
+      <div class="proj-desc">Microserviço de pagamentos com filas assíncronas, retry logic e monitoramento em tempo real.</div>
+      <div class="proj-stack">
+        <span class="badge">Python</span><span class="badge">FastAPI</span>
+        <span class="badge">RabbitMQ</span><span class="badge">Redis</span>
+      </div>
+    </div>
+
+    <div class="card-projeto" onclick="window.open('https://github.com/SEU_USUARIO/projeto-3','_blank')">
+      <div class="proj-topo">
+        <span class="proj-nome">🗄️ data-pipeline-etl</span>
+        <a class="proj-link" href="https://github.com/SEU_USUARIO/projeto-3" target="_blank" onclick="event.stopPropagation()">→ github</a>
+      </div>
+      <div class="proj-desc">Pipeline ETL containerizado com agendamento automático e monitoramento de saúde dos jobs.</div>
+      <div class="proj-stack">
+        <span class="badge">Python</span><span class="badge">Airflow</span>
+        <span class="badge">Docker</span><span class="badge">AWS S3</span>
+      </div>
+    </div>
+
+    <div class="btn-add" onclick="alert('Substitua os cards acima pelos seus projetos reais do GitHub!')">
+      + adicionar projeto via github
+    </div>
+
+  </div>
+</div>

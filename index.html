@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>~/portfólio — dev back-end</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- Chão gramado -->
+<div class="chao"></div>
+
+<!-- Nuvens -->
+<div class="nuvem n1"></div>
+<div class="nuvem n2"></div>
+
+<!-- Lua animada (toggle tema) -->
+<div class="lua" role="button" tabindex="0" id="theme-toggle" aria-pressed="false" aria-label="Alternar tema claro/escuro">🌙</div>
+
+<!-- Nav lateral -->
+<nav class="nav">
+  <div class="nav-item ativo" onclick="mostrarSec('home',this)" id="nav-home">
+    <div class="icone-box">🏠</div>
+    <span>início</span>
+  </div>
+  <div class="nav-item" onclick="mostrarSec('sobre',this)" id="nav-sobre">
+    <div class="icone-box">👩🏽‍💻</div>
+    <span>sobre mim</span>
+  </div>
+  <div class="nav-item" onclick="mostrarSec('projetos',this)" id="nav-projetos">
+    <div class="icone-box">📁</div>
+    <span>projetos</span>
+  </div>
+  <div class="nav-item" onclick="mostrarSec('experiencia',this)" id="nav-experiencia">
+    <div class="icone-box">⚡</div>
+    <span>experiência</span>
+  </div>
+  <div class="nav-item" onclick="mostrarSec('contato',this)" id="nav-contato">
+    <div class="icone-box">📬</div>
+    <span>contato</span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════
+     PERSONAGEM SVG — menina cacheada sentada na mesa
+
+        <rect x="139" y="167" width="5" height="7" rx="2.5" fill="#8B5E3C"/>
+      </g>
+
+      <!-- Pernas -->
+      <rect x="80" y="183" width="16" height="16" rx="5" fill="#45475a"/>
+      <rect x="104" y="183" width="16" height="16" rx="5" fill="#45475a"/>
+
+    </g><!-- /corpo-group -->
+  </svg>
+</div>
+
+<!-- Badge GitHub -->
+<a href="https://github.com/SEU_USUARIO" target="_blank" class="github-badge" id="badge-github">
+  <div class="bolinha-verde"></div>
+  <span>github.com/<strong>seu_usuario</strong></span>
+</a>
+
+<!-- ══════════════════ JANELA TERMINAL ══════════════════ -->
+<div class="area-principal">
+  <div class="janela">
+    <div class="janela-header">
+      <div class="dot r"></div>
+      <div class="dot y"></div>
+      <div class="dot g"></div>
+      <div class="barra-titulo" id="barra-titulo">~/portfólio — bash</div>
+    </div>
+    <div class="janela-corpo">
+
+      <div id="content"></div>
+
+      <!-- Fallback templates (útil ao abrir o arquivo localmente sem servidor) -->
+      <template id="tpl-home">
+        <div class="sec ativo" id="sec-home">
+          <div class="prompt">
+            <span class="p-user">dev</span><span class="p-at">@</span><span class="p-dir">~/portfólio</span>
+            <span class="p-sym">$</span><span class="p-cmd">whoami</span><span class="cursor"></span>
+          </div>
+          <div class="hero-nome" id="hero-nome">Seu Nome</div>
+          <div class="hero-cargo">// back-end developer &amp; arquiteta de sistemas</div>
+          <div class="hero-desc">
+            construindo <em>APIs robustas</em>, escalando sistemas e<br>
+            transformando lógica em <em>experiências reais</em>.<br>
+            apaixonada por código limpo e <em>boas abstrações</em>.
+          </div>
+          <div class="botoes">
+            <button class="btn btn-p" onclick="mostrarSec('projetos',document.getElementById('nav-projetos'))">ver projetos</button>
+            <button class="btn btn-s" onclick="mostrarSec('contato',document.getElementById('nav-contato'))">entrar em contato</button>
+          </div>
+        </div>
+      </template>
+
+      <template id="tpl-sobre">
+        <div class="sec" id="sec-sobre">
+          <div class="sec-cab">
+            <span class="sec-titulo">about.json</span>
+            <span class="sec-badge">v1.0.0</span>
+          </div>
+          <div class="saida">// lendo arquivo de configuração...</div>
+          <div class="sobre-avatar">👩🏽‍💻</div>
+          <div class="sobre-nome" id="sobre-nome">Seu Nome</div>
+          <div class="sobre-cargo" id="sobre-cargo">back-end developer</div>
+          <div class="sobre-bio" id="sobre-bio">
+            olá! sou dev back-end com foco em construir sistemas eficientes e escaláveis.
+            amo resolver problemas complexos com código elegante e bem estruturado.
+            quando não estou codando, estou estudando novas arquiteturas ou tomando café ☕
+          </div>
+          <div class="tags" id="tags-habilidades">
+            <span class="tag tg">Python</span>
+            <span class="tag tb">Node.js</span>
+            <span class="tag tr">PostgreSQL</span>
+            <span class="tag ty">Docker</span>
+            <span class="tag tg">REST APIs</span>
+            <span class="tag tb">Redis</span>
+            <span class="tag tr">AWS</span>
+            <span class="tag ty">GraphQL</span>
+          </div>
+        </div>
+      </template>
+
+      <template id="tpl-projetos">
+        <div class="sec" id="sec-projetos">
+          <div class="sec-cab">
+            <span class="sec-titulo">ls ~/projetos</span>
+            <span class="sec-badge">github</span>
+          </div>
+          <div class="saida">// listando repositórios públicos...</div>
+          <div class="grade-projetos" id="grade-projetos">
+            <div class="card-projeto" onclick="window.open('https://github.com/SEU_USUARIO/projeto-1','_blank')">
+              <div class="proj-topo">
+                <span class="proj-nome">📦 api-gerenciamento</span>
+                <a class="proj-link" href="https://github.com/SEU_USUARIO/projeto-1" target="_blank" onclick="event.stopPropagation()">→ github</a>
+              </div>
+              <div class="proj-desc">API REST completa com autenticação JWT, rate limiting e documentação Swagger automática.</div>
+              <div class="proj-stack">
+                <span class="badge">Node.js</span><span class="badge">Express</span>
+                <span class="badge">PostgreSQL</span><span class="badge">JWT</span>
+              </div>
+            </div>
+            <div class="btn-add" onclick="alert('Substitua os cards acima pelos seus projetos reais do GitHub!')">+ adicionar projeto via github</div>
+          </div>
+        </div>
+      </template>
+
+      <template id="tpl-experiencia">
+        <div class="sec" id="sec-experiencia">
+          <div class="sec-cab">
+            <span class="sec-titulo">cat experience.log</span>
+          </div>
+          <div class="saida">// carregando histórico profissional...</div>
+          <div class="lista-exp" id="lista-exp">
+            <div class="item-exp">
+              <div class="exp-dot"></div>
+              <div class="exp-cargo">Back-end Developer</div>
+              <div class="exp-empresa">Empresa Incrível S.A.</div>
+              <div class="exp-data">Jan 2023 → Presente</div>
+              <div class="exp-desc">Desenvolvimento de APIs de alta performance, arquitetura de microserviços e integração com serviços cloud.</div>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <template id="tpl-contato">
+        <div class="sec" id="sec-contato">
+          <div class="sec-cab">
+            <span class="sec-titulo">ping me</span>
+          </div>
+          <div class="saida">// canais de comunicação disponíveis...</div>
+          <div class="lista-contato">
+            <a href="mailto:seu@email.com" class="item-contato">
+              <span class="contato-icone">📧</span>
+              <div><span class="contato-label">email</span><span class="contato-val">seu@email.com</span></div>
+            </a>
+          </div>
+          <div class="saida" style="margin-top:20px">// enviar mensagem direto pelo portfólio</div>
+          <div class="form-contato" id="form-contato">
+            <input type="text" id="c-nome" placeholder="seu nome" maxlength="80"/>
+            <input type="email" id="c-email" placeholder="seu@email.com" maxlength="120"/>
+            <input type="text" id="c-assunto" placeholder="assunto (opcional)" maxlength="120"/>
+            <textarea id="c-mensagem" rows="4" placeholder="sua mensagem..."></textarea>
+            <button class="btn btn-p" onclick="enviarContato()" id="btn-enviar">enviar mensagem</button>
+            <div class="msg-status" id="msg-status"></div>
+          </div>
+        </div>
+      </template>
+
+    </div><!-- /janela-corpo -->
+  </div>
+</div>
+
+<script>
+  // ─── URL da API (mude para a URL do deploy em produção) ───
+  const API_URL = 'http://localhost:3001';
+
+  // ─── Navegação ────────────────────────────────────────────
+  const titulos = {
+    home:        '~/portfólio — bash',
+    sobre:       '~/about.json — vim',
+    projetos:    '~/projetos — ls',
+    experiencia: '~/experience.log — cat',
+    contato:     '~/contato — ping',
+  };
+
+  function mostrarSec(nome, navEl) {
+    document.querySelectorAll('.sec').forEach(s => s.classList.remove('ativo'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('ativo'));
+    document.getElementById('sec-' + nome).classList.add('ativo');
+    if (navEl) navEl.classList.add('ativo');
+    document.getElementById('barra-titulo').textContent = titulos[nome];
+
+    // Carrega dados da API quando necessário
+    if (nome === 'projetos') carregarProjetos();
+    if (nome === 'sobre') carregarSobre();
+  }
+
+  // ─── Carregar dados da API ────────────────────────────────
+  async function carregarSobre() {
+    try {
+      const r = await fetch(`${API_URL}/api/sobre`);
+      if (!r.ok) return;
+      const { dados } = await r.json();
+
+      document.getElementById('sobre-nome').textContent = dados.nome;
+      document.getElementById('sobre-cargo').textContent = dados.cargo;
+      document.getElementById('sobre-bio').textContent = dados.bio;
+      document.getElementById('hero-nome').textContent = dados.nome;
+
+      // Monta tags de habilidades
+      if (dados.habilidades) {
+        const todas = [
+          ...dados.habilidades.linguagens,
+          ...dados.habilidades.frameworks,
+          ...dados.habilidades.bancos,
+          ...dados.habilidades.devops,
+        ];
+        const cores = ['tg','tb','tr','ty'];
+        const container = document.getElementById('tags-habilidades');
+        container.innerHTML = todas.map((h, i) =>
+          `<span class="tag ${cores[i % 4]}">${h}</span>`
+        ).join('');
+      }
+    } catch (e) {
+      // API offline — dados padrão já estão no HTML
+    }
+  }
+
+  async function carregarProjetos() {
+    const grade = document.getElementById('grade-projetos');
+
+    try {
+      const r = await fetch(`${API_URL}/api/projetos`);
+      if (!r.ok) return;
+      const { dados } = await r.json();
+      if (!dados || dados.length === 0) return;
+
+      const emojis = { api: '📦', micro: '⚡', data: '🗄️', default: '🔧' };
+      function emoji(nome) {
+        if (nome.includes('api')) return emojis.api;
+        if (nome.includes('micro') || nome.includes('pay')) return emojis.micro;
+        if (nome.includes('data') || nome.includes('pipeline')) return emojis.data;
+        return emojis.default;
+      }
+
+      grade.innerHTML = dados.map(p => `
+        <div class="card-projeto" onclick="window.open('${p.github || '#'}','_blank')">
+          <div class="proj-topo">
+            <span class="proj-nome">${emoji(p.nome)} ${p.nome}</span>
+            ${p.github ? `<a class="proj-link" href="${p.github}" target="_blank" onclick="event.stopPropagation()">→ github</a>` : ''}
+          </div>
+          <div class="proj-desc">${p.descricao}</div>
+          <div class="proj-stack">${p.stack.map(s => `<span class="badge">${s}</span>`).join('')}</div>
+        </div>
+      `).join('') + `<div class="btn-add" onclick="alert('Adicione seus projetos em backend/src/config/dados.js!')">+ adicionar projeto</div>`;
+
+    } catch (e) {
+      // Mantém projetos padrão do HTML
+    }
+  }
+
+  // ─── Formulário de contato ────────────────────────────────
+  async function enviarContato() {
+    const btn = document.getElementById('btn-enviar');
+    const status = document.getElementById('msg-status');
+
+    const corpo = {
+      nome: document.getElementById('c-nome').value.trim(),
+      email: document.getElementById('c-email').value.trim(),
+      assunto: document.getElementById('c-assunto').value.trim(),
+      mensagem: document.getElementById('c-mensagem').value.trim(),
+    };
+
+    if (!corpo.nome || !corpo.email || !corpo.mensagem) {
+      status.textContent = '⚠ preencha nome, email e mensagem.';
+      status.className = 'msg-status err';
+      return;
+    }
+
+    btn.textContent = 'enviando...';
+    btn.disabled = true;
+    status.textContent = '';
+
+    try {
+      const r = await fetch(`${API_URL}/api/contato`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(corpo),
+      });
+      const json = await r.json();
+
+      if (json.sucesso) {
+        status.textContent = '✓ ' + json.mensagem;
+        status.className = 'msg-status ok';
+        document.getElementById('c-nome').value = '';
+        document.getElementById('c-email').value = '';
+        document.getElementById('c-assunto').value = '';
+        document.getElementById('c-mensagem').value = '';
+      } else {
+        status.textContent = '✗ ' + json.erro;
+        status.className = 'msg-status err';
+      }
+    } catch (e) {
+      status.textContent = '✗ não foi possível conectar à API. Tente pelo e-mail diretamente.';
+      status.className = 'msg-status err';
+    } finally {
+      btn.textContent = 'enviar mensagem';
+      btn.disabled = false;
+    }
+  }
+
+  // ─── Atalhos de teclado ───────────────────────────────────
+  const mapaNav = {
+    '1': ['home','nav-home'],
+    '2': ['sobre','nav-sobre'],
+    '3': ['projetos','nav-projetos'],
+    '4': ['experiencia','nav-experiencia'],
+    '5': ['contato','nav-contato'],
+  };
+  document.addEventListener('keydown', e => {
+    if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (mapaNav[e.key]) {
+      const [sec, navId] = mapaNav[e.key];
+      mostrarSec(sec, document.getElementById(navId));
+    }
+  });
+
+</script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
